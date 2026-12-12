@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 3px solid #0284C7;
+    outline-offset: 2px;
+  }
+}
+
+/* Tactile retro-pixel 3D surface cards and arcade-inspired physical buttons */
+.pixel-card {
+  background-color: #FFFFFF;
+  border: 2px solid #1E352B;
+  box-shadow: 0 5px 0 #1E352B;
+}
+
+.pixel-card-soft {
+  background-color: #FFFFFF;
+  border: 2px solid #C8D6C5;
+  box-shadow: 0 4px 0 #D5E1D2;
+}
+
+.pixel-btn {
+  border: 2px solid #1E352B;
+  box-shadow: 0 4px 0 #1E352B;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 120ms ease;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #1E352B;
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1E352B;
+}
+
+.pixel-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: 0 2px 0 #64746C;
+}
+
+.pixel-btn-gold {
+  background-color: #FACC15;
+  color: #172B22;
+  border: 2px solid #1E352B;
+  box-shadow: 0 4px 0 #854D0E;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 120ms ease;
+}
+
+.pixel-btn-gold:hover:not(:disabled) {
+  background-color: #EAB308;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #854D0E;
+}
+
+.pixel-btn-gold:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #854D0E;
+}
+
+.pixel-btn-gold:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pixel-btn-emerald {
+  background-color: #059669;
+  color: #FFFFFF;
+  border: 2px solid #1E352B;
+  box-shadow: 0 4px 0 #064E3B;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 120ms ease;
+}
+
+.pixel-btn-emerald:hover:not(:disabled) {
+  background-color: #047857;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #064E3B;
+}
+
+.pixel-btn-emerald:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #064E3B;
+}
+
+.pixel-crisp {
+  shape-rendering: crispEdges;
+}
+
+/* Subtle nature dot-grid canvas texture */
+.mine-grid-bg {
+  background-image: radial-gradient(#C7D6C3 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Compositor-only micro animations */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes waterFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  20% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(58px);
+  }
+}
+
+@keyframes confettiDrop {
+  0% {
+    opacity: 1;
+    transform: translateY(-10vh) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(90vh) rotate(540deg);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 3.2s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: popIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-water-fall {
+  animation: waterFall 1.1s linear infinite;
+}
+
+.animate-confetti {
+  animation: confettiDrop 1.8s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+/* Custom accessible slider thumb */
+input[type="range"].aurum-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  border-radius: 6px;
+  border: 2px solid #1E352B;
+  background: #DCE8D9;
+}
+
+input[type="range"].aurum-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #FACC15;
+  border: 2px solid #1E352B;
+  box-shadow: 0 3px 0 #854D0E;
+  cursor: pointer;
+}
+
+input[type="range"].aurum-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #FACC15;
+  border: 2px solid #1E352B;
+  box-shadow: 0 3px 0 #854D0E;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-gentle,
+  .animate-pop-in,
+  .animate-water-fall,
+  .animate-confetti {
+    animation: none !important;
+  }
+  .pixel-btn,
+  .pixel-btn-gold,
+  .pixel-btn-emerald {
+    transition: none !important;
+  }
+  .pixel-btn:hover:not(:disabled),
+  .pixel-btn-gold:hover:not(:disabled),
+  .pixel-btn-emerald:hover:not(:disabled) {
+    transform: none !important;
+  }
+}
